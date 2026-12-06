@@ -13,4 +13,13 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  } catch (error) {
+    // The HTML defaults to dark when browser storage is unavailable.
+  }
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

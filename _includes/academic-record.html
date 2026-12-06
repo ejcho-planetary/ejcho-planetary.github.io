@@ -1,0 +1,37 @@
+{% assign item = include.item %}
+<article class="academic-record">
+  {% unless include.detail %}
+    <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+  {% endunless %}
+  <p class="record-authors">
+    {%- if item.collection == 'publications' -%}
+      {%- assign authors = item.authors | split: ', ' -%}
+      {%- for author in authors -%}
+        {%- if site.author.publication_names contains author -%}
+          <strong>{{ author | escape }}</strong>
+        {%- else -%}
+          {{ author | escape }}
+        {%- endif -%}
+        {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
+      {%- endfor -%}
+    {%- else -%}
+      {{ item.authors | escape }}
+    {%- endif -%}
+  </p>
+  <p class="record-meta">
+    {% if item.collection == 'publications' %}
+      <em>{{ item.venue | escape }}</em> · {{ item.citation | escape }} · {{ item.year }}
+      {% if item.status %} · {{ item.status | escape }}{% endif %}
+    {% else %}
+      {{ item.venue | escape }} · {{ item.presented | escape }}
+      {% if item.format %} · {{ item.format | escape }}{% endif %}
+      {% if item.abstract_number %} · {{ item.abstract_number | escape }}{% endif %}
+    {% endif %}
+  </p>
+  {% if item.doi %}
+    <a class="record-link" href="https://doi.org/{{ item.doi | escape }}">DOI {{ item.doi | escape }}</a>
+    {% if item.paper_url %}<a class="record-link publisher-link" href="{{ item.paper_url | escape }}">Journal page</a>{% endif %}
+  {% elsif item.source_url %}
+    <a class="record-link" href="{{ item.source_url | escape }}">{{ item.source_label | escape }}</a>
+  {% endif %}
+</article>

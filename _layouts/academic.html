@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<main id="main" class="academic-main">
+  {% unless page.url == '/' %}
+    <header class="academic-heading"><h1>{{ page.title | escape }}</h1></header>
+  {% endunless %}
+  {{ content }}
+</main>

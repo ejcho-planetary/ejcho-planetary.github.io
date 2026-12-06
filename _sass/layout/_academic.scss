@@ -1,0 +1,312 @@
+:root {
+  color-scheme: light;
+  --global-bg-color: #f6f7f8;
+  --academic-surface: #ffffff;
+  --global-footer-bg-color: #f6f7f8;
+  --global-text-color: #222831;
+  --global-text-color-light: #535e6a;
+  --global-border-color: #ced5dd;
+  --global-dark-border-color: #697887;
+  --global-link-color: #245882;
+  --global-link-color-hover: #173c5c;
+  --global-link-color-visited: #245882;
+  --global-masthead-link-color: #535e6a;
+  --global-masthead-link-color-hover: #245882;
+  --global-thead-color: #e9edf1;
+  --global-code-background-color: #e9edf1;
+  --global-code-text-color: #222831;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: #181a1d;
+  --academic-surface: #22262b;
+  --global-footer-bg-color: #181a1d;
+  --global-text-color: #e8e9eb;
+  --global-text-color-light: #a5acb5;
+  --global-border-color: #343940;
+  --global-dark-border-color: #74808c;
+  --global-link-color: #80b4df;
+  --global-link-color-hover: #b6d6ef;
+  --global-link-color-visited: #80b4df;
+  --global-masthead-link-color: #a5acb5;
+  --global-masthead-link-color-hover: #e8e9eb;
+  --global-thead-color: #22262b;
+  --global-code-background-color: #22262b;
+  --global-code-text-color: #e8e9eb;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--global-text-color);
+}
+
+#main.academic-main {
+  animation: none;
+  box-sizing: border-box;
+  width: min(100%, 64rem);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 6vw, 5rem) clamp(1.15rem, 4vw, 2.5rem) 4rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.academic-main p {
+  max-width: 68ch;
+}
+
+.academic-main h1,
+.academic-main h2,
+.academic-main h3 {
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.academic-main h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+  font-weight: 650;
+}
+
+.academic-main h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 630;
+}
+
+.academic-main h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.academic-main > section {
+  margin-top: clamp(2.25rem, 6vw, 4rem);
+}
+
+.home-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(1.75rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.intro-avatar {
+  max-width: min(27%, 9rem);
+  height: auto;
+}
+
+.intro-position,
+.record-authors,
+.record-meta,
+.cv-list dt,
+.news-list time {
+  color: var(--global-text-color-light);
+}
+
+.intro-position {
+  margin: 0.8rem 0 1.5rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.12rem);
+}
+
+.intro-description,
+.page-intro {
+  margin: 0 0 1rem;
+  font-size: 1.12rem;
+}
+
+.academic-heading {
+  border-bottom: 1px solid var(--global-border-color);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  border-bottom: 1px solid var(--global-border-color);
+  padding-bottom: 0.7rem;
+}
+
+.academic-link,
+.record-link {
+  font-size: 0.86rem;
+  font-weight: 560;
+  text-underline-offset: 0.18em;
+}
+
+.interest-list,
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.interest-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.interest-list a {
+  display: block;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--global-border-color);
+  background: var(--academic-surface);
+  text-underline-offset: 0.18em;
+  font-size: 0.9rem;
+}
+
+.news-list li,
+.cv-list > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  border-bottom: 1px solid var(--global-border-color);
+  padding: 0.85rem 0;
+}
+
+.news-list time,
+.cv-list dt {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.academic-record {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.academic-record h3 a {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.academic-record h3 a:hover,
+.academic-record h3 a:focus-visible {
+  color: var(--global-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.academic-record p {
+  margin: 0.38rem 0 0;
+  font-size: 0.88rem;
+}
+
+.research-section {
+  scroll-margin-top: 6rem;
+  border-top: 1px solid var(--global-border-color);
+  padding-top: 1.25rem;
+}
+
+.research-section img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cv-list,
+.cv-list dd {
+  margin: 0;
+}
+
+.page__footer {
+  position: static;
+  float: none;
+  margin-top: auto;
+  animation: none;
+  border-color: var(--global-border-color);
+
+  footer {
+    margin-top: 0.65rem;
+    padding: 0;
+  }
+}
+
+.academic-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: 0.45rem clamp(1.15rem, 4vw, 2.5rem) 1.2rem;
+  font-size: 0.83rem;
+  color: var(--global-text-color-light);
+}
+
+.masthead,
+.masthead .greedy-nav .visible-links a:before,
+.masthead .greedy-nav .visible-links #theme-toggle button {
+  animation: none;
+  transition: none;
+}
+
+.masthead a[aria-current="page"] {
+  color: var(--global-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.masthead .greedy-nav .visible-links #theme-toggle button {
+  width: 3.5rem;
+  min-height: 44px;
+  margin-left: 0.6rem;
+  padding: 0.35rem;
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 3px;
+  font-size: 0.8rem;
+  position: static;
+}
+
+.theme-label-light,
+html[data-theme="dark"] .theme-label-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-label-light {
+  display: inline;
+}
+
+.no-js #theme-toggle {
+  display: none;
+}
+
+.academic-main a:focus-visible,
+.masthead button:focus-visible,
+.masthead a:focus-visible,
+.academic-footer a:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 3px;
+}
+
+@media (max-width: 36rem) {
+  .interest-list {
+    grid-template-columns: 1fr;
+  }
+
+  .news-list li,
+  .cv-list > div {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead .greedy-nav .visible-links a {
+    margin-inline: 0.4rem;
+  }
+}
+
+.publisher-link {
+  display: inline-block;
+  margin-inline-start: 0.75rem;
+}
